@@ -24,6 +24,7 @@ from name import get_trader_name
 from screen import capture_screen
 from color import blue_percentage
 from border import detect_chart_layout
+from std_out import Print
 
 box_3_x = 0
 box_3_y = 1
@@ -238,9 +239,9 @@ def scrape_screen(image,check_x_scale,logo_scaling):
     # --- Get the dimensions of the main image once before the loop ---
     # This is more efficient than getting it on every iteration.
     img_height, img_width = image.shape[:2]
-    # print("There are ",len(converted)," trades")
+    # Print("There are ",len(converted)," trades")
     for match in converted:
-        print("Match:", match)
+        Print("Match:", match)
 
         # Box 3
         x_3 = match[box_3_x]
@@ -248,7 +249,7 @@ def scrape_screen(image,check_x_scale,logo_scaling):
         w  = int(match[box_width])
         h  = int(match[box_height])
         if not (0 <= y_3 and y_3 + h <= img_height and 0 <= x_3 and x_3 + w <= img_width):
-            print(f"Skipping match due to out-of-bounds coordinates for box 3: {match}")
+            Print(f"Skipping match due to out-of-bounds coordinates for box 3: {match}")
             continue
         # cv2.rectangle(image, (x_3, y_3), (x_3 + w, y_3 + h), (255, 255, 255), 1)
         # cv2.putText(image, str(match[0]), (x_3, y_3 - 5),
@@ -260,7 +261,7 @@ def scrape_screen(image,check_x_scale,logo_scaling):
         x_2 = match[box_2_x]
         y_2 = match[box_2_y]
         if not (0 <= y_2 and y_2 + h <= img_height and 0 <= x_2 and x_2 + w <= img_width):
-            print(f"Skipping match due to out-of-bounds coordinates for box 2: {match}")
+            Print(f"Skipping match due to out-of-bounds coordinates for box 2: {match}")
             continue
         # cv2.rectangle(image, (x_2, y_2), (x_2 + w, y_2 + h), (255, 255, 255), 1)
         # cv2.putText(image, str(match[0]), (x_2, y_2 - 5),
@@ -272,17 +273,17 @@ def scrape_screen(image,check_x_scale,logo_scaling):
         x_1 = match[box_1_x]
         y_1 = match[box_1_y]
         if not (0 <= y_1 and y_1 + h <= img_height and 0 <= x_1 and x_1 + w <= img_width):
-            print(f"Skipping match due to out-of-bounds coordinates for box 1: {match}")
+            Print(f"Skipping match due to out-of-bounds coordinates for box 1: {match}")
             continue
         # cv2.rectangle(image, (x_1, y_1), (x_1 + w, y_1 + h), (255, 255, 255), 1)
         # cv2.putText(image, str(match[0]), (x_1, y_1 - 5),
         #             cv2.FONT_HERSHEY_SIMPLEX, 0.4, (255, 255, 255), 1, cv2.LINE_AA)
         cropped_region = image[y_1:y_1 + h, x_1:x_1 + w]
         box_1_color = process_color(cropped_region)
-        # print("Box 1 color: ",box_1_color)
-        # print("Box 2 color: ",box_2_color)
-        # print("Box 3 color: ",box_3_color)
-        # print("\n")
+        # Print("Box 1 color: ",box_1_color)
+        # Print("Box 2 color: ",box_2_color)
+        # Print("Box 3 color: ",box_3_color)
+        # Print("\n")
         
         # --- Combine and process results ---
         boxes = [box_1_color, box_2_color, box_3_color]
@@ -375,7 +376,7 @@ def get_level_data(frame, trades, start, stream_mode="normal"):
 
         trade_json = trade_json.strip()
 
-        # Debug print (optional)
+        # Debug Print (optional)
         Print(trade_json)
 
         # Parse JSON
@@ -822,7 +823,7 @@ def process_frame(or_frame,time_s,video_link,trades_data,stream_mode,check_doubl
                         
                         
                 elif screen_num == 3:
-                    print("We have 3 screens")
+                    Print("We have 3 screens")
                     trades = scrape_screen(frame,check_x_scale,logo_scaling=scaling)
                     if check_limit_orders:
                         has_limit_order = any(

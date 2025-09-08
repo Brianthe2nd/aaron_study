@@ -150,7 +150,7 @@ def classify_trades(color_patterns):
         trades = remove_duplicate_trades(trades)
         return trades
             
-    print("GGX count",ggx_count)
+    Print("GGX count",ggx_count)
     if ggx_count == 2:
         add_trade("buy","profit")
         update_trade("buy","tp")

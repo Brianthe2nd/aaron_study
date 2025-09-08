@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 import os
-
+from std_out import Print
 def match_at_scale(image, template, scale):
     try:
         resized_template = cv2.resize(template, None, fx=scale, fy=scale, interpolation=cv2.INTER_LINEAR)
@@ -16,18 +16,18 @@ def match_at_scale(image, template, scale):
 
         return max_val, max_loc, scale
     except Exception as e:
-        print(f"Error at scale {scale}: {e}")
+        Print(f"Error at scale {scale}: {e}")
         return None
 
 
 def find_best_scaled_match(image, template_path, scale_range=np.linspace(0.6, 1.1, 500), threshold=0.7):
     if not os.path.exists(template_path):
-        print(f"Template not found: {template_path}")
+        Print(f"Template not found: {template_path}")
         return None, None, None
 
     template = cv2.imread(template_path)
     if template is None:
-        print("Failed to load template.")
+        Print("Failed to load template.")
         return None, None, None
 
     # Match against full image for now
@@ -40,19 +40,19 @@ def find_best_scaled_match(image, template_path, scale_range=np.linspace(0.6, 1.
         match = match_at_scale(image, template, scale)
         if match is not None:
             max_val, max_loc, scale = match
-            # print(f"Scale: {scale:.2f}, Match: {max_val:.4f}")
+            # Print(f"Scale: {scale:.2f}, Match: {max_val:.4f}")
             results.append(match)
 
     # Pick the best result
     if not results:
-        print("No valid matches found.")
+        Print("No valid matches found.")
         return None, None, None
 
     best = max(results, key=lambda x: x[0])  # max_val
     if best[0] >= threshold:
         return best  # (max_val, max_loc, scale)
     else:
-        print("Best match below threshold.")
+        Print("Best match below threshold.")
         return None, None, None
 
 
@@ -61,7 +61,7 @@ def find_best_scaled_match(image, template_path, scale_range=np.linspace(0.6, 1.
     
 #     for pair in pairs:
 #         pair_path = os.path.join("pairs_2", pair)
-#         print(f"\nSearching in: {pair_path}")
+#         Print(f"\nSearching in: {pair_path}")
 #         image = cv2.imread(pair_path)
 
 #         max_val, max_loc, scale = find_best_scaled_match(image, "templates/pair_search.png")
@@ -73,10 +73,10 @@ def find_best_scaled_match(image, template_path, scale_range=np.linspace(0.6, 1.
 #         new_image = resized_pair[y+width:image_width , x:x+width]
 #         cv2.imshow("Detected Pairs", new_image)
 #         cv2.waitKey(0)
-#         print("Best match:")
-#         print("Value:", max_val)
-#         print("Location:", max_loc)
-#         print("Scale:", scale)
+#         Print("Best match:")
+#         Print("Value:", max_val)
+#         Print("Location:", max_loc)
+#         Print("Scale:", scale)
 
 if __name__ == "__main__":
     pairs = os.listdir("pairs_2")
@@ -87,7 +87,7 @@ if __name__ == "__main__":
     
     for pair in pairs:
         pair_path = os.path.join("pairs_2", pair)
-        print(f"\nSearching in: {pair_path}")
+        Print(f"\nSearching in: {pair_path}")
         image = cv2.imread(pair_path)
 
         result = find_best_scaled_match(image, template_path)
@@ -95,10 +95,10 @@ if __name__ == "__main__":
             continue
         
         max_val, max_loc, best_scale = result
-        print("Best match:")
-        print("Value:", max_val)
-        print("Location:", max_loc)
-        print("Scale:", best_scale)
+        Print("Best match:")
+        Print("Value:", max_val)
+        Print("Location:", max_loc)
+        Print("Scale:", best_scale)
 
         # --- Resize whole pair image so search button fits template exactly ---
         resize_factor = 1.0 / best_scale

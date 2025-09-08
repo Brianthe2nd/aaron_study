@@ -8,7 +8,7 @@ def get_top_left(image):
     scales = np.linspace(0.2, 2, 50)
     logo_path = os.path.join(os.path.dirname(__file__), "templates", "logo.png")
     logo_exists, total_matches,matches = check_logo(image,scales,True,logo_path)
-    print("logo_exists:",logo_exists)
+    Print("logo_exists:",logo_exists)
     if logo_exists:
         match_ = matches[0]
         top_left = match_[0]
@@ -226,5 +226,5 @@ if __name__ == "__main__":
     # cv2.imwrite("chart.png",chart)
     image = cv2.imread("chart.png")
     top_left,logo_exists,total_matches,matches = get_top_left(image)
-    print("logo exists: ",logo_exists)
+    Print("logo exists: ",logo_exists)
     

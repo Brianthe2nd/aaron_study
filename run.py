@@ -186,8 +186,8 @@ def main():
                 # Save updated data back to single JSON file
                 with open(trades_file, "w") as f:
                     json.dump(trades_data, f, indent=2)
-                print("Processing this image took: ",time.time()-start)
-                print("\n")
+                Print("Processing this image took: ",time.time()-start)
+                Print("\n")
         
         # 1. Read video path
         video_path_file = os.path.join(os.path.dirname(__file__),"video_path.txt")
@@ -201,8 +201,8 @@ def main():
         send_zipped_file(local_zip=zip_file)
         video_path_file = os.path.join(os.path.dirname(__file__),"video_path.txt")
     except Exception as e:
-        print(e)
-        traceback.print_exc()
+        Print(e)
+        Print(traceback.format_exc())
         if not os.path.exists(video_path_file):
             raise FileNotFoundError(f"Video path file '{video_path_file}' not found.")
         with open(video_path_file, "r") as f:
@@ -225,13 +225,13 @@ def delete_file(file_path: str) -> bool:
     if os.path.exists(file_path):
         try:
             os.remove(file_path)
-            print(f"[DELETED] {file_path}")
+            Print(f"[DELETED] {file_path}")
             return True
         except Exception as e:
-            print(f"[ERROR] Could not delete {file_path}: {e}")
+            Print(f"[ERROR] Could not delete {file_path}: {e}")
             return False
     else:
-        print(f"[SKIPPED] {file_path} does not exist.")
+        Print(f"[SKIPPED] {file_path} does not exist.")
         return False
 
 
@@ -263,11 +263,11 @@ def archive_trade_logs(video_path_file):
     for filename in files_to_move:
         if os.path.exists(filename):
             shutil.move(filename, os.path.join(dest_folder, filename))
-            print(f"[MOVED] {filename} -> {dest_folder}")
+            Print(f"[MOVED] {filename} -> {dest_folder}")
         else:
-            print(f"[SKIPPED] {filename} not found.")
+            Print(f"[SKIPPED] {filename} not found.")
 
-    print(f"Archive completed: {dest_folder}")
+    Print(f"Archive completed: {dest_folder}")
 
 
 

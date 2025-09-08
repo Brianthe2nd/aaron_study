@@ -53,22 +53,22 @@ import pandas as pd
 from main import get_level_data
 
 trades = pd.read_csv("archive/8_days/trade_log.csv")
-print(trades)
+Print(trades)
 # interesting_frames = [175522,181929,304854,407217]
 
 for i,row in trades.iterrows():
-    # print(row)
+    # Print(row)
     # comment = row["comment"]
     # time = row["timestamp"]
     # frame_number = find_frame_by_comment_time("archive/8_days/logs.txt", time, comment)
     frame_number = 541764
     # if frame_number in interesting_frames:
-    print("Frame number:", frame_number)
+    Print("Frame number:", frame_number)
     if frame_number is not None:
         or_frame = get_frame(video_path, frame_number)
         frame,logo_exists,total_logos,matches = crop_chart_region(or_frame)
         screen_num,x_divider,y_divider= detect_chart_layout(frame)
-        print(f"We have {screen_num} screens")
+        Print(f"We have {screen_num} screens")
         # _,_,trades_2_json = get_level_data(screen_2, trades_2,start,stream_mode=stream_mode)
         if logo_exists:
             scaling = matches[0][1][0]
@@ -77,10 +77,10 @@ for i,row in trades.iterrows():
         pair = get_pair_name(frame,scaling)
         trades = scrape_screen(frame,True,logo_scaling=scaling)
         
-        print("Trader name: ",name)
-        print("Pair: ",pair)
-        print("Trades: ",trades)
-        print("\n")
+        Print("Trader name: ",name)
+        Print("Pair: ",pair)
+        Print("Trades: ",trades)
+        Print("\n")
         cv2.imshow("frame",or_frame)
         cv2.waitKey(0)
         cv2.destroyAllWindows()
@@ -89,4 +89,4 @@ for i,row in trades.iterrows():
 
 # img = cv2.imread("templates/trade_search.png")
 # colors = process_color(img)
-# print(colors)
+# Print(colors)

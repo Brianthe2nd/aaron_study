@@ -16,7 +16,7 @@ def match_at_scale(haystack, needle, scale):
             return None
         result_match = cv2.matchTemplate(haystack, resized, cv2.TM_CCOEFF_NORMED)
         _, max_val, _, max_loc = cv2.minMaxLoc(result_match)
-        # print("Scale: ",scale," Match: ",max_val)
+        # Print("Scale: ",scale," Match: ",max_val)
         return (max_val, scale, max_loc, iwidth, iheight)
     except Exception as e:
         Print(f"Error at scale {scale}: {e}",log_path = os.path.join(os.path.dirname(__file__), "errors.txt"))
@@ -39,12 +39,12 @@ def get_best_scale(haystack, needle, logo_scaling, preferred_scale=None):
 
     if preferred_scale is not None and pair_logo_accuracy is not None:
         result = match_at_scale(haystack, needle, preferred_scale)
-        print(f"✅ Preferred pair search scale {preferred_scale} gave an accuracy of {result[0]:.4f} expecting {pair_logo_accuracy:.4f}")
+        Print(f"✅ Preferred pair search scale {preferred_scale} gave an accuracy of {result[0]:.4f} expecting {pair_logo_accuracy:.4f}")
         if result and np.isclose(result[0], pair_logo_accuracy, rtol=1e-2, atol=1e-3):
             best_result = result
-            print(f"✅ Preferred pair search scale {preferred_scale} gave expected accuracy {result[0]:.4f}")
+            Print(f"✅ Preferred pair search scale {preferred_scale} gave expected accuracy {result[0]:.4f}")
         else:
-            print(f"⚠ Preferred pair search scale {preferred_scale} failed, checking other scales...")
+            Print(f"⚠ Preferred pair search scale {preferred_scale} failed, checking other scales...")
 
     # --- Step 2: search other scales if no preferred match or better results exist ---
     if best_result == (0, 0, (0, 0), 0, 0):
@@ -62,7 +62,7 @@ def get_best_scale(haystack, needle, logo_scaling, preferred_scale=None):
     if best_result[0] > 0:
         update_config("pair_search_scale", best_result[1])      # save scale
         update_config("pair_search_accuracy", best_result[0])   # save accuracy
-        print(f"💾 Saved best scale={best_result[1]}, accuracy={best_result[0]:.4f}")
+        Print(f"💾 Saved best scale={best_result[1]}, accuracy={best_result[0]:.4f}")
 
     return best_result  # (max_val, best_scale, best_loc, width, height)
 
@@ -157,7 +157,7 @@ def preprocess_with_contours(img):
 
 def secondary_check(or_cropped,logo_scaling):
     pairs = os.listdir(os.path.join(os.path.dirname(__file__), "pairs_2_resized"))
-    print("SECONDARY CHECK")
+    Print("SECONDARY CHECK")
     search_button_org = cv2.imread(os.path.join(os.path.dirname(__file__), "templates","pair_search.png"), cv2.IMREAD_GRAYSCALE)
     max_val, best_scale_for_screen, best_loc,iwidth, iheight = get_best_scale(or_cropped, search_button_org,logo_scaling)
     Print("scaling division:",logo_scaling/best_scale_for_screen)
@@ -195,7 +195,7 @@ def secondary_check(or_cropped,logo_scaling):
         # cv2.waitKey(0)
         result_match = cv2.matchTemplate(screen_scaled, template_scaled, cv2.TM_CCOEFF_NORMED)
         _, final_val, _, final_loc = cv2.minMaxLoc(result_match)
-        print(f"final val for {pair} is {final_val}")
+        Print(f"final val for {pair} is {final_val}")
 
         
         if final_val > max_value:
@@ -304,7 +304,7 @@ def get_pair_name(image, logo_scaling):
 
         result_match = cv2.matchTemplate(screen_scaled, template_scaled, cv2.TM_CCOEFF_NORMED)
         _, final_val, _, _ = cv2.minMaxLoc(result_match)
-        print(f"final val for {pair} is {final_val}")
+        Print(f"final val for {pair} is {final_val}")
 
         if final_val > max_value:
             max_value = final_val

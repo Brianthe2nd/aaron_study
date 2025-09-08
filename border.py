@@ -2,6 +2,7 @@ import cv2
 import numpy as np
 from matplotlib import pyplot as plt
 from chart_num import get_chart_num
+from std_out import Print
 
 def detect_chart_layout(image):
     height, width = image.shape[:2]
@@ -62,4 +63,4 @@ def detect_chart_layout(image):
 if __name__ == "__main__":
     image = cv2.imread('screen.png')
     num,x,y=detect_chart_layout(image)
-    print(num,x,y)
+    Print(num,x,y)

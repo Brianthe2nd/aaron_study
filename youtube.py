@@ -17,19 +17,19 @@ def check_stream_is_live(url):
             else:
                 return False
     except yt_dlp.utils.DownloadError as e:
-        print(f"[ERROR] yt-dlp failed: {e}")
+        Print(f"[ERROR] yt-dlp failed: {e}")
         return False
     except Exception as e:
-        print(f"[ERROR] Something went wrong: {e}")
+        Print(f"[ERROR] Something went wrong: {e}")
         return False
 
 # cookies_path = 'cookies.txt'
 # youtube_url = 'https://www.youtube.com/watch?v=YOUR_STREAM_ID'
 
 # if check_stream_is_live(youtube_url, cookies_path):
-#     print("✅ Stream is LIVE!")
+#     Print("✅ Stream is LIVE!")
 # else:
-#     print("❌ Stream is NOT live.")
+#     Print("❌ Stream is NOT live.")
 
 
 def get_video_title(url):
@@ -43,10 +43,10 @@ def get_video_title(url):
             info = ydl.extract_info(url, download=False)
             return info.get('title', 'Unknown Title')
     except yt_dlp.utils.DownloadError as e:
-        print(f"[ERROR] yt-dlp failed: {e}")
+        Print(f"[ERROR] yt-dlp failed: {e}")
         return None
     except Exception as e:
-        print(f"[ERROR] Something went wrong: {e}")
+        Print(f"[ERROR] Something went wrong: {e}")
         return None
 
 # cookies_path = 'cookies.txt'
@@ -54,9 +54,9 @@ def get_video_title(url):
 
 # title = get_video_title(video_url, cookies_path)
 # if title:
-#     print("🎬 Video title:", title)
+#     Print("🎬 Video title:", title)
 # else:
-#     print("❌ Failed to retrieve title.")
+#     Print("❌ Failed to retrieve title.")
 
 # import subprocess
 # import cv2
@@ -71,8 +71,8 @@ def get_video_title(url):
 #             capture_output=True, text=True, check=True
 #         )
 #         video_url = result.stdout.strip().split('\n')[0]
-#         print(video_url)
-#         print("Getting video url took:", time.time() - start)
+#         Print(video_url)
+#         Print("Getting video url took:", time.time() - start)
 
 #         # Run ffmpeg to capture a single frame
 #         subprocess.run(
@@ -92,10 +92,10 @@ def get_video_title(url):
 #         return frame
 
 #     except subprocess.CalledProcessError as e:
-#         print("Subprocess error:", e)
+#         Print("Subprocess error:", e)
 #         return None
 #     except Exception as ex:
-#         print("Error:", ex)
+#         Print("Error:", ex)
 #         return None
 # ffmpeg -i "$(yt-dlp -f "best[height=720]" -g --cookies-from-browser "chrome" [:C:/Users/Brayo/AppData/Local/Google/Chrome/User Data/Default]" 3kdVrCEinvo) -vframes 1 last.jpg
 
@@ -108,9 +108,9 @@ if __name__ == "__main__":
     start  =time.time()
     title = get_video_title("https://www.youtube.com/watch?v=jFtIa_AEFiA")
     frame = check_stream_is_live("https://www.youtube.com/watch?v=jFtIa_AEFiA")
-    print("Running this frame took : ",time.time() - start)
-    print("Video title is : ",title)
-    print("Stream is live : ",frame)
+    Print("Running this frame took : ",time.time() - start)
+    Print("Video title is : ",title)
+    Print("Stream is live : ",frame)
     # cv2.imshow("frame",frame)
     # cv2.waitKey(0)
     

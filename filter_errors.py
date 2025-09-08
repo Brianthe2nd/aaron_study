@@ -1,5 +1,5 @@
 import re
-
+from std_out import Print
 # The raw log data provided by the user.
 # In a real-world scenario, you would read this from a file, e.g.,
 with open('C:/Users/Brayo/Desktop/dakota_floor/archive/2_days/errors.txt', 'r' , encoding='utf-8') as f:
@@ -76,11 +76,11 @@ if __name__ == "__main__":
     unique_error_list = filter_unique_errors(log_data)
     
     output_filename = "unique_errors.txt"
-    print("There are {len(unique_error_list)} unique error(s).")
+    Print("There are {len(unique_error_list)} unique error(s).")
     with open(output_filename, "w",encoding="utf-8") as f:
         for error in unique_error_list:
             f.write(error + "\n\n")
             
-    print(f"Successfully filtered {len(unique_error_list)} unique error(s).")
-    print(f"Output saved to '{output_filename}'")
+    Print(f"Successfully filtered {len(unique_error_list)} unique error(s).")
+    Print(f"Output saved to '{output_filename}'")
 

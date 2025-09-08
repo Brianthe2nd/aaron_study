@@ -33,4 +33,4 @@ trades_data[trader_id]["active"][pair_name] = {
 with open("trades_data.json", "w") as f:
     json.dump(trades_data, f, indent=4)
 
-print(f"✅ Created trades_data.json with trader '{trader_id}'")
+Print(f"✅ Created trades_data.json with trader '{trader_id}'")

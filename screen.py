@@ -143,5 +143,5 @@ if __name__ == "__main__":
     cv2.imwrite("screen.png",arr)
     # from main import scrape_screen
     # trades = scrape_screen(arr)
-    # print("The trades are ")
-    # print(trades)
+    # Print("The trades are ")
+    # Print(trades)

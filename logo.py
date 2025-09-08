@@ -20,7 +20,7 @@ def match_template_or_none(image, template_path, scale):
     try:
         resized_template = cv2.resize(template, None, fx=scale, fy=scale, interpolation=cv2.INTER_LINEAR)
     except Exception as e:
-        print(f"Resize error at scale {scale}: {e}")
+        Print(f"Resize error at scale {scale}: {e}")
         return None, []
 
     if resized_template.shape[0] > image.shape[0] or resized_template.shape[1] > image.shape[1]:
@@ -54,9 +54,9 @@ def check_logo(image, scales=np.linspace(0.3, 2, 50), return_matches=False,
         if points:
             for pt in points:
                 all_matches.append((pt, match_info))
-            print(f"✅ Found logo match at preferred scale {preferred_scale}")
+            Print(f"✅ Found logo match at preferred scale {preferred_scale}")
         else:
-            print(f"⚠ No logo match at preferred scale {preferred_scale}, checking other scales...")
+            Print(f"⚠ No logo match at preferred scale {preferred_scale}, checking other scales...")
 
     # Step 2: Try other scales if no matches found
     if not all_matches:
@@ -78,22 +78,22 @@ def check_logo(image, scales=np.linspace(0.3, 2, 50), return_matches=False,
             filtered_matches.append((pt, match_info))
 
     end = time.time()
-    print("Time taken:", round(end - start, 3), "seconds")
+    Print("Time taken:", round(end - start, 3), "seconds")
 
     # Step 4: Save best scale in config & return results
-    # print("The filtered matches are:",filtered_matches)
+    # Print("The filtered matches are:",filtered_matches)
     if filtered_matches:
         best_scale = filtered_matches[0][1][0]  # take scale from first match_info
         update_config("logo_scale", best_scale)
 
-        print(f"🔢 Total distinct logos matched above 0.85: {len(filtered_matches)}")
-        print(f"💾 Saved best logo scale {best_scale} to config")
+        Print(f"🔢 Total distinct logos matched above 0.85: {len(filtered_matches)}")
+        Print(f"💾 Saved best logo scale {best_scale} to config")
         if return_matches:
             return True, len(filtered_matches), filtered_matches
         else:
             return True, len(filtered_matches)
     else:
-        print(f"❌ No good logo match found for {logo_path}")
+        Print(f"❌ No good logo match found for {logo_path}")
         if return_matches:
             return False, 0, filtered_matches
         else:
@@ -104,15 +104,15 @@ if __name__ == "__main__":
     image = cv2.imread("names/Screenshot 2025-08-07 154031.png")
     scales = np.linspace(0.3, 2, 50)
     logo_exists, total_matches,matches = check_logo(image,scales,True)
-    print("Logo exists:", logo_exists)
-    print("Total matches:", total_matches)
-    print("Matches:", matches)
+    Print("Logo exists:", logo_exists)
+    Print("Total matches:", total_matches)
+    Print("Matches:", matches)
     x,y = matches[0][0]
     _,width,height = matches[0][1] 
     
     x_type = (width//3) + width + x
     y_type = height//2 + y
-    print("The orange percentage is:",orange_percentage(image[y:y_type,x_type:x_type+width]))
+    Print("The orange percentage is:",orange_percentage(image[y:y_type,x_type:x_type+width]))
     # cv2.imshow("Detected Logos", image[y:y_type,x_type:x_type+width])
     # cv2.waitKey(0)
     

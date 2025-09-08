@@ -82,7 +82,7 @@ for _,row in trades.iterrows():
     trade_type = get_trade_type_from_logs(logs,row["frame"])
     trade={"pair":row["pair"],"trader":row["trader"],"event":row["event"],"timestamp":time,"trade_type":trade_type}
     trades_arr.append(trade)
-    print(trade)
+    Print(trade)
 
 df = pd.DataFrame(trades_arr)
 df.to_csv("trades.csv",index=False)

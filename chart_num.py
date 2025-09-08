@@ -4,6 +4,7 @@ import os
 from std_out import Print,play_error_sound,log_exception
 import numpy as np
 import threading
+from std_out import Print
 
 
 
@@ -33,10 +34,10 @@ def match_at_scale(image, original_template, scale, mode, threshold, all_points_
         locations = np.where(result <= threshold)
     else:
         locations = np.where(result >= threshold)
-    # print(locations)
+    # Print(locations)
     scale_points = [(pt[0], pt[1], w, h, result[pt[1], pt[0]]) for pt in zip(*locations[::-1])]
-    # print(scale_points)
-    # print("\n")
+    # Print(scale_points)
+    # Print("\n")
 
     # Use lock to safely append to shared list
     with all_points_lock:
@@ -64,7 +65,7 @@ def match_template(image, template_path, threshold=0.75, mode=cv2.TM_CCOEFF_NORM
 
     for t in threads:
         t.join()
-    # print(all_points)
+    # Print(all_points)
     if all_points:
         max_value = max(item[-1] for item in all_points)
     else:
@@ -83,13 +84,13 @@ def get_chart_num(image):
     
     
     single_val = match_template(cropped_image,os.path.join(os.path.dirname(__file__), "templates", "single_chart.png"))
-    print("single",single_val)
+    Print("single",single_val)
     double_val = match_template(cropped_image,os.path.join(os.path.dirname(__file__), "templates", "double_chart.png"))
-    print("double",double_val)
+    Print("double",double_val)
     # triple_val = match_template(image,"templates/triple_chart.png")
-    # print("triple",triple_val)
+    # Print("triple",triple_val)
     quadruple_val = match_template(cropped_image,os.path.join(os.path.dirname(__file__), "templates", "quadruple_chart.png"))
-    print("quadruple",quadruple_val)
+    Print("quadruple",quadruple_val)
     
     chart_num = [single_val,double_val,0,quadruple_val]
     max_val = max(chart_num)
@@ -102,5 +103,5 @@ def get_chart_num(image):
 if __name__ == "__main__":
     image = cv2.imread("screen.png")
     c=get_chart_num(image)
-    print(c)
+    Print(c)
     # get_chart_num(image)

@@ -1,6 +1,8 @@
 import cv2
 import numpy as np
 import os
+from std_out import Print
+
 
 def measure_blurriness(image):
     # Convert to grayscale
@@ -22,13 +24,13 @@ for img_path in img_paths:
     score = measure_blurriness(img)
     if score < mini:
         mini = score
-    # print(f"Blurriness score for {img_path}: {score}")
+    # Print(f"Blurriness score for {img_path}: {score}")
     if score < 100:  # You can tune this threshold
-        print("Image is likely blurry")
+        Print("Image is likely blurry")
     else:
-        print("Image is sharp")
+        Print("Image is sharp")
 
-print(mini)
+Print(mini)
 
 # def blur_to_level(image, target_blur, step=3):
 #     blurred = image.copy()

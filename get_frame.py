@@ -1,5 +1,6 @@
 import cv2
 from name import get_trader_name
+from std_out import Print
 
 def get_frame(video_path, frame_number):
     cap = cv2.VideoCapture(video_path)
@@ -15,7 +16,7 @@ if __name__ == "__main__":
         frame_number =  362815
         frame = get_frame(video_path, frame_number)
         name = get_trader_name(frame)
-        print("Trader name:", name)
+        Print("Trader name:", name)
         cv2.imwrite("frame.jpg", frame)
         cv2.imshow("Frame", frame)
         cv2.waitKey(0)

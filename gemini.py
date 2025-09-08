@@ -94,9 +94,7 @@ def get_levels(image, trade_data):
     
     API_KEY = "AIzaSyCrRumsDJLndwP3jQ9vxoY447Az3StMjmo"
     genai.configure(api_key=API_KEY)
-    from pprint import pprint
     Print("trade data in get levels")
-    pprint(trade_data)
     if type(trade_data) != list:
         trads=[]
         trads.append(trade_data)
@@ -166,10 +164,10 @@ def clean_ai_response(trade_json):
     
 #     API_KEY = "AIzaSyCrRumsDJLndwP3jQ9vxoY447Az3StMjmo"
 #     genai.configure(api_key=API_KEY)
-#     # from pprint import pprint
+#     # from pPrint import pPrint
 #     # Print("trade data in get levels")
-#     # pprint(trade_data)
-#     # print("Confirming pair: ",pair)
+#     # pPrint(trade_data)
+#     # Print("Confirming pair: ",pair)
 #     # image = unmap_pair(pair)
     
 
@@ -212,4 +210,4 @@ if __name__ == "__main__":
     models = genai.list_models()
 
     for model in models:
-        print(model.name)
+        Print(model.name)

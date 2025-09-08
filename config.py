@@ -1,6 +1,6 @@
 import json
 import os
-
+from std_out import Print
 CONFIG_PATH = os.path.join(os.path.dirname(__file__), "config.json")
 
 def get_config(key=None, default=None):
@@ -53,5 +53,5 @@ def update_config(key, value=None ,default=None):
 if __name__ == "__main__":
     update_config({"mode": "test", "retry_count": 3})
     update_config("last_value", 42)
-    print(get_config())
-    print(get_config("last_value"))
+    Print(get_config())
+    Print(get_config("last_value"))

@@ -5,6 +5,7 @@ import shutil
 import zipfile
 from datetime import datetime
 import uuid
+from std_out import Print
 
 
 def send_zipped_file(host="13.49.80.166", port=22, username="admin", key_file="my_c71.pem", local_zip="archive.rar"):
@@ -37,12 +38,12 @@ def send_zipped_file(host="13.49.80.166", port=22, username="admin", key_file="m
         with SCPClient(ssh.get_transport()) as scp:
             scp.put(local_zip, remote_path)
 
-        print(f"✅ File '{local_zip}' uploaded to {host}:{remote_path}")
+        Print(f"✅ File '{local_zip}' uploaded to {host}:{remote_path}")
 
         ssh.close()
 
     except Exception as e:
-        print(f"❌ Error: {e}")
+        Print(f"❌ Error: {e}")
 
 
 # send_zipped_file(
@@ -84,7 +85,7 @@ def collect_and_zip_files():
             if os.path.isfile(file_path):
                 zipf.write(file_path, file)  # use just filename inside zip
 
-    print(f"✅ Collected files are in: {folder_path}")
-    print(f"✅ Zipped archive created: {zip_path}")
+    Print(f"✅ Collected files are in: {folder_path}")
+    Print(f"✅ Zipped archive created: {zip_path}")
 
     return folder_path, zip_path
